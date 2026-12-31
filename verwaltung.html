@@ -55,7 +55,7 @@ async function dash(t){const r=await go(()=>call("dash"));if(!r)return;const l=r
 const table=(h,rows)=>el("div",{className:"wide"},el("table",{},el("thead",{},el("tr",{},...h.map((x,i)=>el("th",{textContent:x,className:i?"n":""})))),el("tbody",{},...rows.map((r)=>el("tr",{},...r.map((x,i)=>el("td",{className:i?"n":""},x)))))));
 
 /// Auswertung: Monatssummen aller Spieler (Tally.cs, Server-Befehl usage).
-const MODES=["Team-Gefecht","Mission","Stellungskampf","Jeder gegen jeden","Überleben","Sprengkommando","Fahnenraub","Duo-Gefecht","Infiziert","Zombie-Modus"],MIN_USE=100;
+const MODES=["Team-Gefecht","Mission","Stellungskampf","Jeder gegen jeden","Überleben","Sprengkommando","Fahnenraub","Duo-Gefecht","Infiziert","Zombie-Modus","Erkennungsmarken","Eskorte"],MIN_USE=100;
 const STEPS=["Spiel zum ersten Mal geöffnet","1. Gefecht begonnen","1. Gefecht beendet","3 Gefechte beendet","5 Gefechte beendet","10 Gefechte beendet","25 Gefechte beendet"];
 const pct=(a,b)=>b?Math.round(100*a/b)+" %":"–",dec=(x,d=1)=>x.toLocaleString("de-CH",{minimumFractionDigits:d,maximumFractionDigits:d}),bar=(v,max)=>{const i=el("i",{className:"bar","aria-hidden":"true"});i.style.width=max?Math.max(0,100*v/max)+"%":"0";return i};
 /// Summen nach einem Teil der Kennung ("modus|karte": 0 = Modus, 1 = Karte).
